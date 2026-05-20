@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQueen Sisterhood</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ONBOARDING SECTION
+       Shown on first visit. Hidden after completion.
+  ============================================================ -->
+  <div id="onboarding-section">
+
+    <div class="ob-wrapper">
+
+      <!-- Left panel -->
+      <div class="ob-left" id="ob-left">
+        <div class="ob-left__brand">Code<span class="gold">Queen</span></div>
+        <div class="ob-left__story">
+          <h2 class="ob-left__headline" id="ob-headline">Who are you,<br /><span class="gold">Queen?</span></h2>
+          <p class="ob-left__body" id="ob-body">You are joining 1,000+ brilliant women who chose to build Africa's technology future — together.</p>
+        </div>
+        <div class="ob-left__quote">
+          <p class="ob-left__quote-text" id="quote-text">"CodeQueen didn't just teach me to code. It taught me I belonged in every room I walked into."</p>
+          <div class="ob-left__quote-author">
+            <div class="avatar avatar--sm" style="background:var(--gold-dark);">NS</div>
+            <div>
+              <div class="ob-left__quote-name">Naledi Ssemwogerere</div>
+              <div class="ob-left__quote-role">C-01 · Data Scientist, Google</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel — form -->
+      <div class="ob-right">
+
+        <!-- Progress indicator -->
+        <div class="ob-progress">
+          <div class="ob-progress__steps">
+            <span class="ob-progress__label" id="progress-label">Step 1 of 4</span>
+          </div>
+          <div class="ob-progress__bar">
+            <div class="ob-progress__fill" id="progress-fill" style="width:25%;"></div>
+          </div>
+          <div class="ob-progress__dots">
+            <div class="ob-dot ob-dot--active" id="dot-1"></div>
+            <div class="ob-dot" id="dot-2"></div>
+            <div class="ob-dot" id="dot-3"></div>
+            <div class="ob-dot" id="dot-4"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1: Identity -->
+        <div class="ob-step" id="step-1">
+          <div class="ob-step__number">Step 1 of 4</div>
+          <h2 class="ob-step__title">Who are you, Queen?</h2>
+          <p class="ob-step__sub">Tell us who you are. Everything else builds from here.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text" id="inp-first" placeholder="Your first name" />
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text" id="inp-last" placeholder="Your last name" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="inp-email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="inp-password" placeholder="Create a strong password" />
+          </div>
+          <div class="field">
+            <label>City, Country</label>
+            <input type="text" id="inp-location" placeholder="Kampala, Uganda" />
+          </div>
+
+          <div class="ob-step__error" id="err-1"></div>
+
+          <div class="ob-step__actions">
+            <button class="btn-primary" onclick="nextStep(1)">Continue →</button>
+            <p class="ob-step__signin">Already a member? <a href="#">Sign in</a></p>
+          </div>
+        </div>
+
+        <!-- STEP 2: Cohort -->
+        <div class="ob-step ob-step--hidden" id="step-2">
+          <div class="ob-step__number">Step 2 of 4</div>
+          <h2 class="ob-step__title">Which cohort are you from?</h2>
+          <p class="ob-step__sub">Your cohort is your foundation. Your wider sisterhood is your legacy.</p>
+
+          <div class="cohort-grid" id="cohort-grid"></div>
+
+          <div class="cohort-msg" id="cohort-msg"></div>
+
+          <div class="ob-step__error" id="err-2"></div>
+
+          <div class="ob-step__actions ob-step__actions--row">
+            <button class="btn-ghost" onclick="prevStep(2)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Skills + Mentorship -->
+        <div class="ob-step ob-step--hidden" id="step-3">
+          <div class="ob-step__number">Step 3 of 4</div>
+          <h2 class="ob-step__title">Your identity in this space.</h2>
+          <p class="ob-step__sub">Choose up to 3 skills, then tell us if you are open to mentoring.</p>
+
+          <div class="skills-wrap" id="skills-wrap"></div>
+          <div class="skill-count">
+            <span id="skill-count-num">0</span> of 3 selected
+          </div>
+
+          <div class="mentor-section">
+            <label class="mentor-label">Are you open to mentoring a sister?</label>
+            <div class="mentor-options">
+              <label class="mentor-option">
+                <input type="radio" name="mentor" value="yes" onchange="onMentorChange(this)" />
+                <span class="mentor-option__radio"></span>
+                <span class="mentor-option__text">Yes — I am ready to give back</span>
+              </label>
+              <label class="mentor-option">
+                <input type="radio" name="mentor" value="maybe" onchange="onMentorChange(this)" />
+                <span class="mentor-option__radio"></span>
+                <span class="mentor-option__text">Maybe later — not quite yet</span>
+              </label>
+              <label class="mentor-option">
+                <input type="radio" name="mentor" value="no" onchange="onMentorChange(this)" />
+                <span class="mentor-option__radio"></span>
+                <span class="mentor-option__text">I am here to learn right now</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ob-step__error" id="err-3"></div>
+
+          <div class="ob-step__actions ob-step__actions--row">
+            <button class="btn-ghost" onclick="prevStep(3)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Profile -->
+        <div class="ob-step ob-step--hidden" id="step-4">
+          <div class="ob-step__number">Step 4 of 4</div>
+          <h2 class="ob-step__title">Set up your profile.</h2>
+          <p class="ob-step__sub">A photo and one line is all you need. You can fill in the rest later.</p>
+
+          <div class="photo-upload" onclick="document.getElementById('photo-input').click()">
+            <div class="photo-upload__circle" id="photo-circle">
+              <div class="photo-upload__icon" id="photo-icon">📷</div>
+              <div class="photo-upload__hint" id="photo-hint">Upload photo</div>
+              <img src="" alt="" id="photo-preview" class="photo-upload__preview" />
+            </div>
+            <div class="photo-upload__info">
+              <div class="photo-upload__info-title">Profile photo</div>
+              <div class="photo-upload__info-sub">Optional but recommended. Helps sisters recognise you.</div>
+            </div>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(this)" style="display:none;" />
+
+          <div class="field">
+            <label>Current Role or Status</label>
+            <input type="text" id="inp-role" placeholder="e.g. Student · Makerere University" />
+          </div>
+          <div class="field">
+            <label>One-line bio</label>
+            <textarea id="inp-bio" rows="2" placeholder="e.g. Building at the intersection of biomedical engineering and robotics."></textarea>
+          </div>
+
+          <div class="ob-step__error" id="err-4"></div>
+
+          <div class="ob-step__actions ob-step__actions--row">
+            <button class="btn-ghost" onclick="prevStep(4)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(4)">Enter the Sisterhood →</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       DASHBOARD SECTION
+       Hidden until onboarding is complete.
+  ============================================================ -->
+  <div id="dashboard-section" class="dashboard--hidden">
+
+    <!-- Top nav -->
+    <nav class="top-nav">
+      <a href="#" class="top-nav__brand">Code<span class="gold">Queen</span></a>
+      <span class="top-nav__page">Dashboard</span>
+      <div class="top-nav__right">
+        <div class="top-nav__bell">🔔<div class="top-nav__bell-dot"></div></div>
+        <div class="top-nav__user">
+          <div class="top-nav__user-info">
+            <span class="top-nav__user-name" id="dash-user-name">Queen</span>
+            <span class="top-nav__user-cohort" id="dash-user-cohort">Cohort —</span>
+          </div>
+          <div class="avatar avatar--sm" id="dash-avatar">Q</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Body -->
+    <div class="dash-body">
+
+      <!-- Left icon nav -->
+      <aside class="left-nav">
+        <div class="nav-icon active" data-label="Dashboard">◈</div>
+        <div class="nav-icon" data-label="The Circle">○</div>
+        <div class="nav-icon" data-label="The Vault">▣</div>
+        <div class="nav-icon" data-label="Mentors">◎</div>
+        <a href="opportunity.html" class="nav-icon" data-label="Opportunity">◻</a>
+        <a href="events.html" class="nav-icon" data-label="Events">✦</a>
+        <div class="nav-icon" data-label="Directory">⊞</div>
+        <div class="nav-spacer"></div>
+        <div class="avatar avatar--sm" id="dash-nav-avatar">Q</div>
+      </aside>
+
+      <!-- Main feed -->
+      <main class="feed-col">
+
+        <!-- Welcome banner -->
+        <div class="welcome-banner">
+          <div class="welcome-banner__greeting" id="dash-greeting">Good evening, Queen</div>
+          <h2 class="welcome-banner__headline">Your sisters are <span class="water-text">building today.</span></h2>
+          <p class="welcome-banner__sub">47 sisters active · 3 new opportunities · Sisterhood Friday in 2 days</p>
+        </div>
+
+        <!-- Sisterhood Friday prompt -->
+        <div class="friday-prompt">
+          <span class="friday-prompt__icon">✨</span>
+          <div class="friday-prompt__text-wrap">
+            <div class="friday-prompt__label">Sisterhood Friday · Weekly Ritual</div>
+            <div class="friday-prompt__text">Share one win from this week — big or small.</div>
+            <div class="friday-prompt__count">128 sisters have shared so far this week</div>
+          </div>
+          <button class="btn-primary friday-prompt__btn" onclick="openCompose()">Share yours</button>
+        </div>
+
+        <!-- Compose box -->
+        <div class="compose-box" onclick="openCompose()">
+          <div class="avatar avatar--sm" id="compose-avatar">Q</div>
+          <span class="compose-box__placeholder">Share a moment with your sisters…</span>
+          <button class="btn-primary compose-box__btn">Post</button>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs">
+          <button class="filter-tab filter-tab--active" onclick="setFilter(this,'all')">All</button>
+          <button class="filter-tab" onclick="setFilter(this,'win')">🏆 Wins</button>
+          <button class="filter-tab" onclick="setFilter(this,'opportunity')">💼 Opps</button>
+          <button class="filter-tab" onclick="setFilter(this,'reflection')">💬 Reflections</button>
+          <button class="filter-tab" onclick="setFilter(this,'resource')">📚 Resources</button>
+        </div>
+
+        <!-- Posts feed -->
+        <div class="feed-list" id="feed-list">
+          <div class="feed-loading" id="feed-loading">Loading moments…</div>
+        </div>
+
+      </main>
+
+      <!-- Right panel -->
+      <aside class="right-panel">
+
+        <!-- Spotlight -->
+        <div class="spotlight-card">
+          <div class="spotlight-card__label">✦ This Week's Spotlight</div>
+          <div class="avatar" style="width:50px;height:50px;font-size:16px;background:radial-gradient(circle at 35% 35%,#C9A84Cee,#C9A84C55);">NS</div>
+          <div class="spotlight-card__name">Naledi Ssemwogerere</div>
+          <div class="spotlight-card__role">Senior Data Scientist · Google · C-01</div>
+          <p class="spotlight-card__quote">"CodeQueen didn't just teach me to code. It taught me I belonged in every room I walked into."</p>
+          <button class="spotlight-card__link">Read her full story →</button>
+        </div>
+
+        <div class="water-line"></div>
+
+        <!-- Stats -->
+        <span class="section-label">The Network</span>
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-box__num">1,000+</span><span class="stat-box__label">Queens</span></div>
+          <div class="stat-box"><span class="stat-box__num">15+</span><span class="stat-box__label">Cohorts</span></div>
+          <div class="stat-box"><span class="stat-box__num">12</span><span class="stat-box__label">Countries</span></div>
+          <div class="stat-box"><span class="stat-box__num">47</span><span class="stat-box__label">Online</span></div>
+        </div>
+
+        <div class="water-line"></div>
+
+        <!-- Open mentors -->
+        <span class="section-label">Open to Mentor</span>
+        <div class="mentor-list">
+          <div class="mentor-item">
+            <div class="avatar avatar--sm" style="background:radial-gradient(circle at 35% 35%,#C9A84Cee,#C9A84C55);">NS</div>
+            <div class="mentor-item__info"><div class="mentor-item__name">Naledi Ssemwogerere</div><div class="mentor-item__skill">Data Science · C-01</div></div>
+            <button class="btn-primary mentor-item__btn">Connect</button>
+          </div>
+          <div class="mentor-item">
+            <div class="avatar avatar--sm" style="background:radial-gradient(circle at 35% 35%,#8B3A5Aee,#8B3A5A55);">ZM</div>
+            <div class="mentor-item__info"><div class="mentor-item__name">Zawadi Mutumba</div><div class="mentor-item__skill">Entrepreneurship · C-02</div></div>
+            <button class="btn-primary mentor-item__btn">Connect</button>
+          </div>
+          <div class="mentor-item">
+            <div class="avatar avatar--sm" style="background:radial-gradient(circle at 35% 35%,#4A7C6Fee,#4A7C6F55);">ZN</div>
+            <div class="mentor-item__info"><div class="mentor-item__name">Zuri Nakabuye</div><div class="mentor-item__skill">UI/UX Design · C-05</div></div>
+            <button class="btn-primary mentor-item__btn">Connect</button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       COMPOSE MODAL
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeOnOverlay(event)">
+    <div class="modal">
+      <div class="modal__bar"></div>
+      <div class="modal__inner">
+        <h3 class="modal__title">Share a moment</h3>
+        <div class="modal__types" id="modal-types">
+          <button class="modal__type modal__type--active" onclick="selectType(this,'win')">🏆 Win</button>
+          <button class="modal__type" onclick="selectType(this,'opportunity')">💼 Opportunity</button>
+          <button class="modal__type" onclick="selectType(this,'reflection')">💬 Reflection</button>
+          <button class="modal__type" onclick="selectType(this,'resource')">📚 Resource</button>
+        </div>
+        <textarea class="modal__textarea" id="modal-text" placeholder="What do you want to share with your sisters today?"></textarea>
+        <div class="modal__actions">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" onclick="submitPost()">Share with sisters</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
