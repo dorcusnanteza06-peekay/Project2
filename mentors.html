@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mentorship Hub | CodeQueen Sisterhood</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a href="index.html" class="top-nav__brand">
+      Code<span class="gold">Queen</span>
+    </a>
+
+    <span class="top-nav__page">Mentorship Hub</span>
+
+    <div class="top-nav__right">
+
+      <div class="top-nav__bell">
+        🔔
+        <div class="top-nav__bell-dot"></div>
+      </div>
+
+      <div class="top-nav__user">
+        <div class="top-nav__user-info">
+          <span class="top-nav__user-name">Dorcus</span>
+          <span class="top-nav__user-cohort">Cohort 3</span>
+        </div>
+
+        <div class="avatar avatar--sm">D</div>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- DASHBOARD BODY -->
+  <div class="dash-body">
+
+    <!-- LEFT NAV -->
+    <aside class="left-nav">
+
+      <a href="dashboard.html" class="nav-icon" data-label ="Dashboard" >◈</a>
+      <a href="community.html" class="nav-icon" data-label="Circle">○</a>
+      <a href="resources.html" class="nav-icon" data-label="Resources">▣</a>
+      <a href="mentors.html" class="nav-icon active" data-label="Mentor">◎</a>
+      <a href="opportunity.html" class="nav-icon" data-label="Opportunity">◻</a>
+      <a href="events.html" class="nav-icon" data-label="Event">✦</a>
+      <a href="#" class="nav-icon" data-label="Directory">⊞</a>
+
+      <div class="nav-spacer"></div>
+
+      <div class="avatar avatar--sm">D</div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="feed-col">
+
+      <!-- HERO -->
+      <div class="welcome-banner">
+        <div class="welcome-banner__greeting">
+          Welcome to the Mentorship Hub
+        </div>
+
+        <h2 class="welcome-banner__headline">
+          Learn. Grow. <span class="water-text">Lead together.</span>
+        </h2>
+
+        <p class="welcome-banner__sub">
+          Connect with experienced sisters ready to guide your journey in technology, leadership, and career growth.
+        </p>
+      </div>
+
+
+      <!-- SEARCH -->
+      <div class="compose-box">
+
+        <div class="avatar avatar--sm">🔍</div>
+
+        <input
+          type="text"
+          placeholder="Search mentors by skill, cohort or field..."
+          style="
+            width:100%;
+            border:none;
+            outline:none;
+            background:transparent;
+            font-size:15px;
+          "
+        />
+
+        <button class="btn-primary compose-box__btn">
+          Search
+        </button>
+
+      </div>
+
+
+      <!-- FILTERS -->
+      <div class="filter-tabs">
+
+        <button class="filter-tab filter-tab--active">
+          All Mentors
+        </button>
+
+        <button class="filter-tab">
+          💻 Software
+        </button>
+
+        <button class="filter-tab">
+          🎨 Design
+        </button>
+
+        <button class="filter-tab">
+          📊 Data
+        </button>
+
+        <button class="filter-tab">
+          🚀 Entrepreneurship
+        </button>
+
+      </div>
+
+
+      <!-- MENTORS GRID -->
+      <div class="mentor-page-grid">
+
+        <!-- MENTOR 1 -->
+        <div class="mentor-card">
+
+          <div class="mentor-card__top">
+
+            <div class="avatar mentor-avatar">
+              NS
+            </div>
+
+            <div>
+              <h3 class="mentor-card__name">
+                Naledi Ssemwogerere
+              </h3>
+
+              <p class="mentor-card__role">
+                Senior Data Scientist · Google
+              </p>
+
+              <span class="mentor-card__cohort">
+                Cohort 01
+              </span>
+            </div>
+
+          </div>
+
+          <p class="mentor-card__bio">
+            Passionate about mentoring women in Artificial Intelligence,
+            Machine Learning and Data Analytics.
+          </p>
+
+          <div class="mentor-skills">
+            <span>Python</span>
+            <span>AI</span>
+            <span>Data Science</span>
+          </div>
+
+          <button class="btn-primary mentor-btn">
+            Request Mentorship
+          </button>
+
+        </div>
+
+
+        <!-- MENTOR 2 -->
+        <div class="mentor-card">
+
+          <div class="mentor-card__top">
+
+            <div class="avatar mentor-avatar mentor-avatar--pink">
+              ZM
+            </div>
+
+            <div>
+              <h3 class="mentor-card__name">
+                Zawadi Mutumba
+              </h3>
+
+              <p class="mentor-card__role">
+                Startup Founder · Product Strategist
+              </p>
+
+              <span class="mentor-card__cohort">
+                Cohort 02
+              </span>
+            </div>
+
+          </div>
+
+          <p class="mentor-card__bio">
+            Helping young women transform innovative ideas into sustainable businesses.
+          </p>
+
+          <div class="mentor-skills">
+            <span>Leadership</span>
+            <span>Business</span>
+            <span>Startups</span>
+          </div>
+
+          <button class="btn-primary mentor-btn">
+            Connect
+          </button>
+
+        </div>
+
+
+        <!-- MENTOR 3 -->
+        <div class="mentor-card">
+
+          <div class="mentor-card__top">
+
+            <div class="avatar mentor-avatar mentor-avatar--green">
+              ZN
+            </div>
+
+            <div>
+              <h3 class="mentor-card__name">
+                Zuri Nakabuye
+              </h3>
+
+              <p class="mentor-card__role">
+                Senior UI/UX Designer · Flutterwave
+              </p>
+
+              <span class="mentor-card__cohort">
+                Cohort 05
+              </span>
+            </div>
+
+          </div>
+
+          <p class="mentor-card__bio">
+            Mentoring aspiring designers in UI/UX, branding and user-centered product development.
+          </p>
+
+          <div class="mentor-skills">
+            <span>Figma</span>
+            <span>UI/UX</span>
+            <span>Research</span>
+          </div>
+
+          <button class="btn-primary mentor-btn">
+            Connect
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- REQUEST SECTION -->
+      <div class="friday-prompt" style="margin-top:30px;">
+
+        <span class="friday-prompt__icon">💡</span>
+
+        <div class="friday-prompt__text-wrap">
+
+          <div class="friday-prompt__label">
+            Need Guidance?
+          </div>
+
+          <div class="friday-prompt__text">
+            Submit a mentorship request and get matched with the right sister.
+          </div>
+
+          <div class="friday-prompt__count">
+            50+ active mentors available this month
+          </div>
+
+        </div>
+
+        <button class="btn-primary friday-prompt__btn">
+          Request Mentor
+        </button>
+
+      </div>
+
+    </main>
+
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+
+      <!-- FEATURED MENTOR -->
+      <div class="spotlight-card">
+
+        <div class="spotlight-card__label">
+          ✦ Featured Mentor
+        </div>
+
+        <div class="avatar" style="width:55px;height:55px;">
+          NS
+        </div>
+
+        <div class="spotlight-card__name">
+          Naledi Ssemwogerere
+        </div>
+
+        <div class="spotlight-card__role">
+          AI Engineer · Google
+        </div>
+
+        <p class="spotlight-card__quote">
+          "Your career grows faster when another woman helps you believe you belong."
+        </p>
+
+        <button class="spotlight-card__link">
+          View Profile →
+        </button>
+
+      </div>
+
+
+      <div class="water-line"></div>
+
+
+      <!-- STATS -->
+      <span class="section-label">
+        Mentorship Statistics
+      </span>
+
+      <div class="stats-grid">
+
+        <div class="stat-box">
+          <span class="stat-box__num">50+</span>
+          <span class="stat-box__label">Mentors</span>
+        </div>
+
+        <div class="stat-box">
+          <span class="stat-box__num">300+</span>
+          <span class="stat-box__label">Sessions</span>
+        </div>
+
+        <div class="stat-box">
+          <span class="stat-box__num">120+</span>
+          <span class="stat-box__label">Mentees</span>
+        </div>
+
+        <div class="stat-box">
+          <span class="stat-box__num">15</span>
+          <span class="stat-box__label">Cohorts</span>
+        </div>
+
+      </div>
+
+
+      <div class="water-line"></div>
+
+
+      <!-- UPCOMING -->
+      <span class="section-label">
+        Upcoming Sessions
+      </span>
+
+      <div class="mentor-list">
+
+        <div class="mentor-item">
+
+          <div class="avatar avatar--sm">
+            AI
+          </div>
+
+          <div class="mentor-item__info">
+            <div class="mentor-item__name">
+              Intro to Machine Learning
+            </div>
+
+            <div class="mentor-item__skill">
+              Friday · 7PM
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="mentor-item">
+
+          <div class="avatar avatar--sm">
+            UX
+          </div>
+
+          <div class="mentor-item__info">
+            <div class="mentor-item__name">
+              UI/UX Portfolio Review
+            </div>
+
+            <div class="mentor-item__skill">
+              Saturday · 4PM
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="mentor-item">
+
+          <div class="avatar avatar--sm">
+            ST
+          </div>
+
+          <div class="mentor-item__info">
+            <div class="mentor-item__name">
+              Startup Funding Basics
+            </div>
+
+            <div class="mentor-item__skill">
+              Monday · 6PM
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</body>
+</html>
